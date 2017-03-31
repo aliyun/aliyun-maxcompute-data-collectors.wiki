@@ -2,7 +2,7 @@
 
 下面以几个基本的例子展示odps-sqoop工具的一些基本功能：
 
-###（1）mysql数据导入到MaxCompute
+### mysql数据导入到MaxCompute
 
 - 将mysql数据库corp的表EMPLOYEES导入MaxCompute
 
@@ -23,7 +23,7 @@ $ bin/sqoop import --connect jdbc:mysql://db.foo.com/corp --table EMPLOYEES \
     --odps-tunnel-endpoint your_odps_tunnel_endpoint_url
 ```
 
-###（2）MaxCompute数据导出到mysql
+### MaxCompute数据导出到mysql
 
 ```
 $ sqoop export --connect jdbc:mysql://db.example.com/foo --table bar \ 
@@ -31,7 +31,7 @@ $ sqoop export --connect jdbc:mysql://db.example.com/foo --table bar \
     --odps-accesskey xxxx --odps-endpoint your_odps_endpoint_url 
 ```
 
-###（3）hdfs数据导入到MaxCompute
+### hdfs数据导入到MaxCompute
 
 ```
 $ sqoop import --hdfs-to-odps --export-dir /user/hive/warehouse/hive_table -m 1 \
@@ -44,14 +44,29 @@ $ sqoop import --hdfs-to-odps --export-dir /user/hive/warehouse/hive_table -m 1 
 ```
 注意：如果MaxCompute中表已经事先创建好，可以省略--columns这个配置项。
 
-###（4）覆盖模式导入到MaxCompute
+### RCFile数据导入MaxCompute
+
+RCFile数据需要通过hcatalog的方式进行导入，需要配置好环境变量HCAT_HOME。
+将hive中一个表test_rcfile导入MaxCompute的表test_rcfile的命令如下：
+
+```
+$ sqoop import --hdfs-to-odps -hcatalog-table test_rcfile -m 1 \
+ --odps-table test_rcfile --columns a,b,c --odps-project odpstest \
+ --odps-accessid xxxx --odps-accesskey xxxx   --odps-endpoint your_odps_endpoint_url \
+ --odps-tunnel-endpoint your_odps_tunnel_endpoint_url \ 
+ --create-odps-table --map-column-odps a=string,b=string,c=bigint
+```
+
+如果按分区导入，则需要增加hcatalog的分区参数--hcatalog-partition-keys xxx --hcatalog-partition-values xxx，MaxCompute的表也需要指定对应的分区参数--odps-partition-keys=xxx --odps-partition-values=xxx。
+
+### 覆盖模式导入到MaxCompute
 
 增加参数--odps-overwrite，会以覆盖的模式导入到MaxCompute的表或者分区当中。
 
-###（5）设置日期的格式
+### 设置日期的格式
 
 增加参数--odps-input-dateformat yyyy-MM-dd\ HH:mm:ss
 
-###（6）忽略导入过程的错误
+### 忽略导入过程的错误
 
 增加参数--skip-failed 会自动过滤一些数据源中的脏数据，继续完成数据的导入。
