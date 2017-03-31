@@ -57,7 +57,7 @@ $ sqoop import --hdfs-to-odps -hcatalog-table test_rcfile -m 1 \
  --create-odps-table --map-column-odps a=string,b=string,c=bigint
 ```
 
-如果按分区导入，则需要增加hcatalog的分区参数--hcatalog-partition-keys xxx --hcatalog-partition-values xxx，MaxCompute的表也需要指定对应的分区参数--odps-partition-keys=xxx --odps-partition-values=xxx。
+如果按分区导入，则需要增加hcatalog的分区参数--hcatalog-partition-keys xxx --hcatalog-partition-values xxx，MaxCompute的表也需要指定对应的分区参数--odps-partition-keys xxx --odps-partition-values xxx。
 
 ### 覆盖模式导入到MaxCompute
 
