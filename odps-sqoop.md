@@ -70,3 +70,6 @@ $ sqoop import --hdfs-to-odps -hcatalog-table test_rcfile -m 1 \
 ### 忽略导入过程的错误
 
 增加参数--skip-failed 会自动过滤一些数据源中的脏数据，继续完成数据的导入。
+
+### 设置NULL的标示
+--input-null-string '\\N'
