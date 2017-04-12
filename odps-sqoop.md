@@ -44,9 +44,10 @@ $ sqoop import --hdfs-to-odps --export-dir /user/hive/warehouse/hive_table -m 1 
 ```
 注意：如果MaxCompute中表已经事先创建好，可以省略--columns这个配置项。
 
-### RCFile数据导入MaxCompute
+### 使用HCatalog将ORCFile, RCFile等格式数据导入MaxCompute
 
-RCFile数据需要通过hcatalog的方式进行导入，需要配置好环境变量HCAT_HOME。
+RCFile，ORCFile等格式的数据需要通过hcatalog的方式进行导入，需要配置好环境变量HADOOP_HOME, HCAT_HOME参数。
+对Hadoop版本和Hive的版本要求都为2.0以上的版本，否则在提交Sqoop作业的时候会报版本不兼容的错误。
 将hive中一个表test_rcfile导入MaxCompute的表test_rcfile的命令如下：
 
 ```
