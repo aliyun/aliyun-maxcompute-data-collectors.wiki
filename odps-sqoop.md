@@ -22,6 +22,7 @@ $ bin/sqoop import --connect jdbc:mysql://db.foo.com/corp --table EMPLOYEES \
     --odps-accesskey xxxx --odps-endpoint your_odps_endpoint_url \ 
     --odps-tunnel-endpoint your_odps_tunnel_endpoint_url
 ```
+> 注意：需要指定odps表的具体类型，默认会被当成string来处理，通过--map-column-odps a=STRING,b=STRING,c=BIGINT这个参数来指定。
 
 ### MaxCompute数据导出到mysql
 
@@ -55,7 +56,7 @@ $ sqoop import --hdfs-to-odps -hcatalog-table test_rcfile -m 1 \
  --odps-table test_rcfile --columns a,b,c --odps-project odpstest \
  --odps-accessid xxxx --odps-accesskey xxxx   --odps-endpoint your_odps_endpoint_url \
  --odps-tunnel-endpoint your_odps_tunnel_endpoint_url \ 
- --create-odps-table --map-column-odps a=string,b=string,c=bigint
+ --create-odps-table --map-column-odps a=STRING,b=STRING,c=BIGINT
 ```
 
 如果按分区导入，则需要增加hcatalog的分区参数--hcatalog-partition-keys xxx --hcatalog-partition-values xxx，MaxCompute的表也需要指定对应的分区参数--odps-partition-keys xxx --odps-partition-values xxx。
