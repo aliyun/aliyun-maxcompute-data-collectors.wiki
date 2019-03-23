@@ -15,8 +15,8 @@
 （1）添加资源和创建函数
 
 ```
-add jar odps_data_dumper-1.0-SNAPSHOT-jar-with-dependencies.jar;
-add file odps.conf;
+add jar ./odps_data_dumper-2.0.2-jar-with-dependencies.jar;
+add file ./odps.conf;
 create temporary function odps_data_dump as 'odps.data.dump.MaxComputeDataTransferUDTF';
 ```
 
