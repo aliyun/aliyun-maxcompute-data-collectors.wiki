@@ -40,8 +40,8 @@ create temporary function odps_data_dump as 'odps.data.dump.MaxComputeDataTransf
 
 ### 二、多分区导入（一条SQL可以同时导入多个分区）
 （1）添加资源和创建函数
-add jar odps_data_dumper-xxx.xxx.jar;
-add file odps.conf;
+add jar ./odps_data_dumper-xxx.xxx.jar;
+add file ./odps.conf;
 create temporary function odps_data_dump as 'odps.data.dump.MaxComputeDataTransferUDTFMultiPart';
 
 (2)odps_data_dump参数说明：
